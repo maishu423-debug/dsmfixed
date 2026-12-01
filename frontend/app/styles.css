@@ -1874,8 +1874,22 @@ h1 {
 .tc-table tbody th { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #89857d; width: 150px; }
 .tc-table td { font-variant-numeric: tabular-nums; color: #1f1d1a; }
 .tc-sub { display: block; font-size: 11px; font-weight: 600; color: #89857d; }
-.om-track { margin-top: 40px; padding-top: 28px; border-top: 2px dashed #dedbd3; }
+.om-track { }
 .om-track-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .om-badge { font-size: 12px; font-weight: 700; color: #4b6a8c; background: #e8eef5; border-radius: 999px; padding: 4px 10px; }
 .om-feed { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #6f6b63; margin: 4px 0 16px; }
 .om-feed strong { color: #1f1d1a; }
+
+/* ── collapsible track sections ─────────────────────────────────────────── */
+.track-section { margin-bottom: 20px; border: 1px solid #dedbd3; border-radius: 16px; background: #fbfaf7; }
+.track-section--open { padding-bottom: 8px; }
+.track-section-head {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 20px;
+  border: 0; background: transparent; cursor: pointer; text-align: left; border-radius: 16px;
+}
+.track-section-head:hover { background: #f1efe9; }
+.track-section-chevron { font-size: 18px; color: #6f6b63; width: 16px; }
+.track-section-title { font-size: 20px; font-weight: 800; color: #1f1d1a; }
+.track-section-hint { margin-left: auto; font-size: 12px; font-weight: 700; color: #89857d; }
+.track-section-body { padding: 4px 16px 8px; }
+.track-section-body[hidden] { display: none; }
