@@ -1857,3 +1857,25 @@ h1 {
   font-weight: 500;
   opacity: 0.85;
 }
+
+/* ── 1-minute track + 5m/1m comparison strip ─────────────────────────────── */
+.tc-strip {
+  margin-bottom: 24px;
+  border: 1px solid #dedbd3;
+  border-radius: 16px;
+  background: #fff;
+  padding: 8px 16px;
+  overflow-x: auto;
+}
+.tc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tc-table th, .tc-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #efede7; white-space: nowrap; }
+.tc-table tbody tr:last-child th, .tc-table tbody tr:last-child td { border-bottom: 0; }
+.tc-table thead th { font-size: 13px; font-weight: 800; color: #1f1d1a; }
+.tc-table tbody th { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #89857d; width: 150px; }
+.tc-table td { font-variant-numeric: tabular-nums; color: #1f1d1a; }
+.tc-sub { display: block; font-size: 11px; font-weight: 600; color: #89857d; }
+.om-track { margin-top: 40px; padding-top: 28px; border-top: 2px dashed #dedbd3; }
+.om-track-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.om-badge { font-size: 12px; font-weight: 700; color: #4b6a8c; background: #e8eef5; border-radius: 999px; padding: 4px 10px; }
+.om-feed { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #6f6b63; margin: 4px 0 16px; }
+.om-feed strong { color: #1f1d1a; }

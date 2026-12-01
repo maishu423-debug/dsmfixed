@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import NwsPanel from "./NwsPanel";
 import PaperTrading, { type Recommendation } from "./PaperTrading";
+import OneMinuteTrack, { type OneMinuteState } from "./OneMinuteTrack";
+import TrackCompare from "./TrackCompare";
 
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -290,6 +292,7 @@ export default function Home() {
   const [isDistSidebarOpen, setIsDistSidebarOpen] = useState(false);
   const [forecastHistory, setForecastHistory]   = useState<ForecastHistoryRow[]>([]);
   const lastHistoryForecastRunAtRef = useRef<string | null>(null);
+  const [oneMinState, setOneMinState]           = useState<OneMinuteState | null>(null);   // 1-minute track (compare strip)
 
   // Model enable/disable switches
   // 1-hour models are not run by the backend (FIX_F5), so they are not shown.
@@ -584,6 +587,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── 5-minute vs 1-minute track at a glance ── */}
+      <TrackCompare five={algoState} one={oneMinState} />
+
       {/* ── Algorithm panel + forecast history ── */}
       <div className="algo-layout">
       <section className="algo-panel">
@@ -824,6 +830,9 @@ export default function Home() {
 
       {/* ── Paper trading bot + trade history (Google Sheet) ── */}
       <PaperTrading books={payload.markets} recommendation={algoState?.recommendation} />
+
+      {/* ── 1-minute track: Synoptic 1-minute data, its own models run, paper account and sheet tabs ── */}
+      <OneMinuteTrack books={payload.markets} onState={setOneMinState} />
 
       {/* ── Market list ── */}
       <section className="layout-grid">

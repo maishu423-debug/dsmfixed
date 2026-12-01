@@ -107,6 +107,7 @@ type PaperState = {
     interval_minutes: number;
     window: string;
     alerts?: { telegram_configured: boolean; email_configured: boolean };
+    alerts_enabled?: boolean;   // 1-minute bot only: alerts can be switched off from the UI
   };
 };
 
@@ -154,12 +155,20 @@ function sideMark(side: "yes" | "no", book?: BookPrices): number | null {
 
 // ── Component ────────────────────────────────────────────────────────────────
 
+// The optional props let the same panel drive the 1-minute track's account (apiBase "/api/kalshi/1m");
+// their defaults are the 5-minute track, unchanged.
 export default function PaperTrading({
   books,
   recommendation,
+  apiBase = "/api/kalshi",
+  title = "Paper Trading",
+  sheetTab = "Trades",
 }: {
   books: BookPrices[];
   recommendation?: Recommendation | null;
+  apiBase?: string;
+  title?: string;
+  sheetTab?: string;
 }) {
   const [state, setState] = useState<PaperState | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -169,25 +178,25 @@ export default function PaperTrading({
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/kalshi/autotrader/state", { cache: "no-store" });
+      const res = await fetch(`${apiBase}/autotrader/state`, { cache: "no-store" });
       if (!res.ok) throw new Error(`Paper trading API ${res.status}`);
       setState((await res.json()) as PaperState);
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Paper trading unavailable.");
     }
-  }, []);
+  }, [apiBase]);
 
   const loadHistory = useCallback(async () => {
     try {
-      const res = await fetch("/api/kalshi/algorithm/trade-history?limit=200", { cache: "no-store" });
+      const res = await fetch(`${apiBase}/algorithm/trade-history?limit=200`, { cache: "no-store" });
       if (!res.ok) return;
       const data = (await res.json()) as { history?: HistoryRow[] };
       setHistory(data.history ?? []);
     } catch {
       // silent — the panel just keeps the last rows until the next successful poll
     }
-  }, []);
+  }, [apiBase]);
 
   useEffect(() => {
     load();
@@ -210,7 +219,7 @@ export default function PaperTrading({
   async function post(path: string, body?: object) {
     setBusy(true);
     try {
-      const res = await fetch(`/api/kalshi/autotrader/${path}`, {
+      const res = await fetch(`${apiBase}/autotrader/${path}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body ?? {}),
@@ -228,7 +237,7 @@ export default function PaperTrading({
   async function testAlert() {
     setBusy(true);
     try {
-      const res = await fetch("/api/kalshi/autotrader/notify-test", { method: "POST" });
+      const res = await fetch(`${apiBase}/autotrader/notify-test`, { method: "POST" });
       const data = await res.json().catch(() => ({}));
       window.alert(res.ok ? `Test alert sent (${data.detail}).` : `Alert failed: ${data.detail ?? res.status}`);
     } finally {
@@ -246,7 +255,7 @@ export default function PaperTrading({
     return (
       <div className="pt-layout">
         <section className="algo-panel pt-wrap">
-          <h3 className="algo-section-title">Paper Trading</h3>
+          <h3 className="algo-section-title">{title}</h3>
           <p className={error ? "algo-error" : "algo-hint"}>{error ?? "Loading paper account…"}</p>
         </section>
       </div>
@@ -291,7 +300,7 @@ export default function PaperTrading({
     <section className="algo-panel pt-wrap">
       <div className="pt-head">
         <h3 className="algo-section-title">
-          Paper Trading
+          {title}
           <span className="algo-hint-inline">
             {" "}— {bot.contracts_per_trade} contracts per leg · every {bot.interval_minutes} min · {bot.window}
           </span>
@@ -316,6 +325,16 @@ export default function PaperTrading({
           >
             {alertsOn ? "Test alert" : "Alerts off"}
           </button>
+          {bot.alerts_enabled !== undefined && (
+            <button
+              className={`algo-btn ${bot.alerts_enabled ? "pt-btn-stop" : "algo-btn--trade"}`}
+              disabled={busy}
+              onClick={() => post("alerts", { enabled: !bot.alerts_enabled })}
+              title="Telegram / email alerts for this bot's trades"
+            >
+              {bot.alerts_enabled ? "Mute alerts" : "Unmute alerts"}
+            </button>
+          )}
           <button className="algo-btn algo-btn--refresh" disabled={busy} onClick={resetAccount}>
             Reset
           </button>
@@ -497,7 +516,7 @@ export default function PaperTrading({
     <aside className="forecast-history-panel pt-history-panel">
       <h3 className="algo-section-title">
         Trade History
-        <span className="algo-hint-inline"> — saved to the Google Sheet “Trades” tab</span>
+        <span className="algo-hint-inline"> — saved to the Google Sheet “{sheetTab}” tab</span>
       </h3>
       {history === null ? (
         <p className="algo-hint">Loading trade history…</p>

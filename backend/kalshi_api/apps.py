@@ -29,3 +29,10 @@ class KalshiApiConfig(AppConfig):
         start_temp_monitor()
         start_price_tracking()
         start_autotrader()
+
+        # 1-minute track (Synoptic 1-minute data). Separate threads and state; no-op without SYNOPTIC_TOKEN.
+        from .autotrader_1m import start as start_autotrader_1m
+        from .forecast_1m import start_background as start_forecast_1m
+
+        start_forecast_1m()
+        start_autotrader_1m()
