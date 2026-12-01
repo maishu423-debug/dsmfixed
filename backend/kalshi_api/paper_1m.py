@@ -14,7 +14,14 @@ from django.utils import timezone
 
 from .models import AutoTradeRun1m, OneMinuteBotConfig, PaperAccount, PaperPosition, PaperTrade
 from .paper import (STARTING_CASH_CENTS, PaperTradeError, decimal_to_float, money_to_cents, serialize_position,
-                    serialize_run, serialize_trade, taker_fee_cents)
+                    serialize_run, serialize_trade)
+
+try:
+    # Charge exactly what the 5-minute account charges: the Kalshi taker fee when paper.py has it, else nothing.
+    from .paper import taker_fee_cents
+except ImportError:
+    def taker_fee_cents(contracts, price_cents):
+        return 0
 
 ACCOUNT_NAME = "1min"
 
