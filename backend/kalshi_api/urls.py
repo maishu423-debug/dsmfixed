@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import views, views_1m
 
 
 urlpatterns = [
@@ -42,4 +42,23 @@ urlpatterns = [
     path("algorithm/forecast-history/", views.forecast_history),
     path("algorithm/trade-history",     views.trade_history),
     path("algorithm/trade-history/",    views.trade_history),
+    # 1-minute track (Synoptic 1-minute data): same paths under 1m/, see views_1m.py
+    path("1m/algorithm/state", views_1m.algorithm_state),
+    path("1m/algorithm/state/", views_1m.algorithm_state),
+    path("1m/algorithm/refresh", views_1m.algorithm_refresh),
+    path("1m/algorithm/refresh/", views_1m.algorithm_refresh),
+    path("1m/algorithm/forecast-history", views_1m.forecast_history),
+    path("1m/algorithm/forecast-history/", views_1m.forecast_history),
+    path("1m/algorithm/trade-history", views_1m.trade_history),
+    path("1m/algorithm/trade-history/", views_1m.trade_history),
+    path("1m/autotrader/state", views_1m.autotrader_state),
+    path("1m/autotrader/state/", views_1m.autotrader_state),
+    path("1m/autotrader/toggle", views_1m.autotrader_toggle),
+    path("1m/autotrader/toggle/", views_1m.autotrader_toggle),
+    path("1m/autotrader/alerts", views_1m.autotrader_alerts),
+    path("1m/autotrader/alerts/", views_1m.autotrader_alerts),
+    path("1m/autotrader/reset", views_1m.autotrader_reset),
+    path("1m/autotrader/reset/", views_1m.autotrader_reset),
+    path("1m/autotrader/notify-test", views_1m.notify_test),
+    path("1m/autotrader/notify-test/", views_1m.notify_test),
 ]

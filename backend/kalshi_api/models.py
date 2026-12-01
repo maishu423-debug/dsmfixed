@@ -77,3 +77,23 @@ class LiveOrder(models.Model):
     settled_at = models.DateTimeField(null=True, blank=True)
     payout_cents = models.IntegerField(null=True, blank=True)
     realized_pl_cents = models.IntegerField(null=True, blank=True)
+
+
+# ── 1-minute track (Synoptic 1-minute data) ───────────────────────────────────
+# Separate tables so the 5-minute bot's history and its Reset never touch the 1-minute bot (and vice versa).
+# The 1-minute paper money lives in PaperAccount(name="1min") with its own PaperPosition / PaperTrade rows.
+
+class AutoTradeRun1m(models.Model):
+    """One scheduled cycle of the 1-minute bot. `slot` is unique so a restart can't repeat a cycle."""
+    slot = models.CharField(max_length=32, unique=True)  # e.g. "2026-10-17T12:30" (ET)
+    ran_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=8)  # traded | skipped | error | running
+    message = models.TextField(blank=True)
+    forecast_mean = models.FloatField(null=True, blank=True)
+    trades_count = models.IntegerField(default=0)
+
+
+class OneMinuteBotConfig(models.Model):
+    """Settings of the 1-minute bot (a single row)."""
+    alerts_enabled = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
