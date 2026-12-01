@@ -131,10 +131,6 @@ export default function OneMinuteTrack({
 
   return (
     <section className="om-track">
-      <div className="om-track-head">
-        <h2 className="algo-title">1-Minute Track</h2>
-        <span className="om-badge">Synoptic KMIA1M · 1-minute data</span>
-      </div>
 
       <div className="algo-layout">
         <section className="algo-panel">
